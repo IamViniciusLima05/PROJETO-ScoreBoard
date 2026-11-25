@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScoreBoard | Placar digital</title>
+  <meta name="description" content="Placar digital para jogos e gincanas: times ou jogadores, controle de pontos e histórico de partidas.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <p class="marca">SCORE<span>BOARD</span></p>
+    <nav class="abas" aria-label="Seções">
+      <button data-tela="placar" aria-current="true">Placar</button>
+      <button data-tela="historico" aria-current="false">Histórico</button>
+    </nav>
+  </header>
+
+  <!-- Configurar partida -->
+  <main class="app" id="tela-config">
+    <section class="config">
+      <h1>Nova partida</h1>
+      <form id="form-config" autocomplete="off">
+        <label class="campo">Nome do jogo<input id="c-nome" maxlength="40" placeholder="Ex.: Truco, Gincana da escola, Vôlei…" required></label>
+        <div class="presets" id="presets" aria-label="Sugestões"></div>
+        <fieldset>
+          <legend>Times ou jogadores</legend>
+          <ol class="participantes" id="c-participantes"></ol>
+          <button type="button" class="link" id="c-add">+ Adicionar</button>
+        </fieldset>
+        <div class="grade">
+          <label class="campo">Vence quem chegar a<input id="c-meta" type="number" min="1" max="9999" placeholder="Sem limite"></label>
+          <label class="campo">Botões de pontos<input id="c-passos" value="1, 2, 5" placeholder="1, 2, 5"></label>
+        </div>
+        <label class="check"><input type="checkbox" id="c-tempo" checked> Mostrar cronômetro da partida</label>
+        <p class="erro" id="c-erro" role="alert"></p>
+        <button class="btn grande">Começar partida</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Placar ao vivo -->
+  <main class="app" id="tela-placar" hidden>
+    <div class="partida-topo">
+      <div><h1 id="p-nome"></h1><p id="p-info"></p></div>
+      <div class="relogio" id="p-relogio" title="Tempo de partida">00:00</div>
+    </div>
+    <div class="placares" id="placares"></div>
+    <div class="controles">
+      <button class="btn sec" id="p-pausar">Pausar tempo</button>
+      <button class="btn sec" id="p-desfazer" disabled>↶ Desfazer</button>
+      <button class="btn sec" id="p-zerar">Zerar pontos</button>
+      <button class="btn" id="p-encerrar">Encerrar partida</button>
+    </div>
+    <details class="log"><summary>Lances da partida <span id="n-lances"></span></summary><ol id="lances"></ol></details>
+  </main>
+
+  <!-- Histórico -->
+  <main class="app" id="tela-historico" hidden>
+    <div class="hist-topo"><h1>Histórico</h1><button class="link perigo" id="h-limpar">Limpar histórico</button></div>
+    <div class="ranking" id="ranking"></div>
+    <ul class="historico" id="historico"></ul>
+  </main>
+
+  <dialog id="dlg-vencedor" aria-labelledby="v-titulo">
+    <div class="vencedor">
+      <p class="trofeu" aria-hidden="true">🏆</p>
+      <p class="v-rotulo">Vencedor</p>
+      <h2 id="v-titulo"></h2>
+      <p id="v-placar"></p>
+      <div class="acoes">
+        <button class="btn" id="v-revanche">Revanche</button>
+        <button class="btn sec" id="v-nova">Nova partida</button>
+        <button class="link" id="v-continuar">Continuar jogando</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="dlg-pontos" aria-labelledby="dp-titulo">
+    <form method="dialog">
+      <h2 id="dp-titulo">Pontos para</h2>
+      <input id="dp-valor" type="number" inputmode="numeric" placeholder="Ex.: 15 ou -3" aria-label="Pontos">
+      <div class="acoes"><button value="cancelar" formnovalidate class="btn sec">Cancelar</button><button value="ok" class="btn">Lançar</button></div>
+    </form>
+  </dialog>
+  <canvas id="confete" aria-hidden="true"></canvas>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="js/script.js"></script>
+</body>
+</html>
